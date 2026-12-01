@@ -1,26 +1,38 @@
-module IntMap = Map.Make (Int)
+(*
+    this should be O(n) now:
 
-(* TODO: time complexity of O(n log n) because of sorting. can this be better? *)
+    split lines: n * O(1) = O(n)
+    count: n lookups/updates * O(1) = O(n)
+    top 3: k entries * O(1) = O(k)
+    multiply: 3 items = O(1)
+
+    total: O(n + k) = O(n) because k <= n
+*)
 
 let part1 input =
-  Util.lines input |> List.map int_of_string
-  |> List.fold_left
-       (fun counts n ->
-         IntMap.update n (fun c -> Some (1 + Option.value c ~default:0)) counts)
-       IntMap.empty
-  |> IntMap.bindings
-  |> List.sort (fun (_, a) (_, b) -> Int.compare b a)
-  |> List.take 3
+  let counts = Hashtbl.create 2048 in
+  Util.lines input
+  |> List.iter (fun line ->
+      let n = int_of_string line in
+      let count = Option.value (Hashtbl.find_opt counts n) ~default:0 in
+      Hashtbl.replace counts n (count + 1));
+  Hashtbl.fold
+    (fun n count top ->
+      List.merge (fun (_, a) (_, b) -> Int.compare b a) [ (n, count) ] top
+      |> List.take 3)
+    counts []
   |> List.fold_left (fun acc (n, _) -> acc * n) 1
 
-(* just turn around the compare function lol *)
 let part2 input =
-  Util.lines input |> List.map int_of_string
-  |> List.fold_left
-       (fun counts n ->
-         IntMap.update n (fun c -> Some (1 + Option.value c ~default:0)) counts)
-       IntMap.empty
-  |> IntMap.bindings
-  |> List.sort (fun (_, a) (_, b) -> Int.compare a b)
-  |> List.take 3
+  let counts = Hashtbl.create 2048 in
+  Util.lines input
+  |> List.iter (fun line ->
+      let n = int_of_string line in
+      let count = Option.value (Hashtbl.find_opt counts n) ~default:0 in
+      Hashtbl.replace counts n (count + 1));
+  Hashtbl.fold
+    (fun n count top ->
+      List.merge (fun (_, a) (_, b) -> Int.compare a b) [ (n, count) ] top
+      |> List.take 3)
+    counts []
   |> List.fold_left (fun acc (n, _) -> acc * n) 1
