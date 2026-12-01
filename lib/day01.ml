@@ -7,6 +7,9 @@
     multiply: 3 items = O(1)
 
     total: O(n + k) = O(n) because k <= n
+
+    but this is a solution with a mutable variable (the hashtable). can O(n) be
+    reached with immutability? for now, its fine. maybe revisit some day..
 *)
 
 let solve cmp input =
