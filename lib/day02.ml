@@ -1,6 +1,16 @@
 (*
-   playing around with rec functions.
-   it's melting my brain lol
+   playing around with rec functions. it's melting my brain lol
+
+   part 2 has mutability just like day01. i am starting to wonder if i am
+   valueing immutability too high
+
+   i think its fine if its inside a function. counts is created in part2, used
+   there and thrown away, so nobody outside can see it change. part2 is still
+   kinda pure: same input, same output?
+
+   an immutable version would work too though: count into a Map, remove a color
+   when it is 0 and stop when the map is empty (map operations always return a
+   new map)
 *)
 
 let track = "roygbv"
@@ -13,13 +23,12 @@ let walk_to pos c =
   in
   go pos
 
-let part1 input =
-  Util.lines input |> String.concat "" |> String.fold_left walk_to 0
+let part1 input = String.trim input |> String.fold_left walk_to 0
 
 let part2 input =
   let counts = Array.make 6 0 in
 
-  Util.lines input |> String.concat ""
+  String.trim input
   |> String.iter (fun c ->
       let i = String.index track c in
       counts.(i) <- counts.(i) + 1);
