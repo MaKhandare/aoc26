@@ -4,6 +4,7 @@ let read_file path = In_channel.with_open_text path In_channel.input_all
 
 let solvers = function
   | 1 -> (Day01.part1, Day01.part2)
+  | 2 -> (Day02.part1, Day02.part2)
   | n -> failwith (Printf.sprintf "Day %d not solved yet" n)
 
 let () =
