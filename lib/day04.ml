@@ -21,7 +21,7 @@
     barcode[5 mod period] = 2: b [ok]
     ...                          [ok]
 
-    if period = length of instruction, then its just a not repeating one and we
+    if period = length of barcode, then its just a not repeating one and we
     can stop. so min instructions = period?
 
     what about those "?"?
@@ -54,11 +54,38 @@
     so:
     - if barcode is ?, skip it
     - if instructions[i mod period] is ?, change it to barcode[i]
-    - if instructions[i] already has a color and its not barcode[i], the period does not work
+    - if instructions[i mod period] already has a color and its not barcode[i], the period does not work
 
     lets try that
 
+    part 2 is the same but with just one fat line
+
 *)
 
-let part1 input = 0
-let part2 input = 0
+let fits barcode period =
+  let instructions = Bytes.make period '?' in
+  let rec aux i =
+    if i = String.length barcode then true
+    else
+      let color = barcode.[i] in
+      let instruction = i mod period in
+      let known = Bytes.get instructions instruction in
+      if color = '?' then aux (i + 1)
+      else if known = '?' then (
+        Bytes.set instructions instruction color;
+        aux (i + 1))
+      else if known = color then aux (i + 1)
+      else false
+  in
+  aux 0
+
+let min_instructions barcode =
+  let rec try_period period =
+    if fits barcode period then period else try_period (period + 1)
+  in
+  try_period 1
+
+let part1 input =
+  Util.lines input |> List.map min_instructions |> List.fold_left ( + ) 0
+
+let part2 input = min_instructions (Util.lines input |> String.concat "")
