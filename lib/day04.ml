@@ -60,6 +60,9 @@
 
     part 2 is the same but with just one fat line
 
+    Part 1: 0.329 ms
+    Part 2: 2.265 ms
+
 *)
 
 let fits barcode period =
@@ -68,14 +71,14 @@ let fits barcode period =
     if i = String.length barcode then true
     else
       let color = barcode.[i] in
-      let instruction = i mod period in
-      let known = Bytes.get instructions instruction in
-      if color = '?' then aux (i + 1)
-      else if known = '?' then (
-        Bytes.set instructions instruction color;
-        aux (i + 1))
-      else if known = color then aux (i + 1)
-      else false
+      let slot = i mod period in
+      let known = Bytes.get instructions slot in
+      match (color, known) with
+      | '?', _ -> aux (i + 1)
+      | _, '?' ->
+          Bytes.set instructions slot color;
+          aux (i + 1)
+      | _ -> if known = color then aux (i + 1) else false
   in
   aux 0
 
