@@ -1,0 +1,64 @@
+(*
+    repeating screams mod to me
+
+    barcode = rgbrgbrgbr
+
+    period = 1
+    barcode[0 mod period] = 0: r [ok]
+    barcode[1 mod period] = 0: r [x]
+
+    period = 2
+    barcode[0 mod period] = 0: r [ok]
+    barcode[1 mod period] = 1: g [ok]
+    barcode[2 mod period] = 0: r [x]
+
+    period = 3
+    barcode[0 mod period] = 0: r [ok]
+    barcode[1 mod period] = 1: g [ok]
+    barcode[2 mod period] = 2: b [ok]
+    barcode[3 mod period] = 0: r [ok]
+    barcode[4 mod period] = 1: g [ok]
+    barcode[5 mod period] = 2: b [ok]
+    ...                          [ok]
+
+    if period = length of instruction, then its just a not repeating one and we
+    can stop. so min instructions = period?
+
+    what about those "?"?
+
+    barcode = ?rv
+
+    period = 1
+    barcode[0 mod period] = 0: ?
+    barcode[1 mod period] = 0: ?
+
+    period = 2
+    barcode[0 mod period] = 0: ?
+    barcode[1 mod period] = 1: r
+    barcode[2 mod period] = 0: ?
+
+    uhh.. so that does not work. need to keep track of the instructions
+
+    period = 1, instructions = [?]
+    i=0 barcode ? skip ?                                        instructions = [?]
+    i=1 barcode r instructions 1 mod 1 = 0 is ? ->              instructions = [r]
+    i=2 barcode v instructions 2 mod 1 = 0 is ? ->              [x]
+
+    period = 2, instructions = [?, ?]
+    i=0 barcode ? skip ?                                        instructions = [?, ?]
+    i=1 barcode r instructions 1 mod 2 = 1 ->                   instructions = [?, r]
+    i=2 barcode v instructions 2 mod 2 = 0 ->                   instructions = [v, r]
+
+    this seems to work, i think?
+
+    so:
+    - if barcode is ?, skip it
+    - if instructions[i mod period] is ?, change it to barcode[i]
+    - if instructions[i] already has a color and its not barcode[i], the period does not work
+
+    lets try that
+
+*)
+
+let part1 input = 0
+let part2 input = 0
