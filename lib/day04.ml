@@ -56,12 +56,20 @@
     - if instructions[i mod period] is ?, change it to barcode[i]
     - if instructions[i mod period] already has a color and its not barcode[i], the period does not work
 
-    lets try that
+    ill try that
+
+    ---
 
     part 2 is the same but with just one fat line
 
     Part 1: 0.329 ms
     Part 2: 2.265 ms
+
+    ---
+
+    learned about [@tailcall] attribute to make sure a recursive call is really
+    a tail call at compile time. if it isnt i get a warning (error in dev
+    build)
 
 *)
 
@@ -74,17 +82,17 @@ let fits barcode period =
       let slot = i mod period in
       let known = Bytes.get instructions slot in
       match (color, known) with
-      | '?', _ -> aux (i + 1)
+      | '?', _ -> (aux [@tailcall]) (i + 1)
       | _, '?' ->
           Bytes.set instructions slot color;
-          aux (i + 1)
-      | _ -> if known = color then aux (i + 1) else false
+          (aux [@tailcall]) (i + 1)
+      | _ -> if known = color then (aux [@tailcall]) (i + 1) else false
   in
   aux 0
 
 let min_instructions barcode =
   let rec try_period period =
-    if fits barcode period then period else try_period (period + 1)
+    if fits barcode period then period else (try_period [@tailcall]) (period + 1)
   in
   try_period 1
 
