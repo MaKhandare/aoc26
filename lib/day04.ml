@@ -99,4 +99,4 @@ let min_instructions barcode =
 let part1 input =
   Util.lines input |> List.map min_instructions |> List.fold_left ( + ) 0
 
-let part2 input = min_instructions (Util.lines input |> String.concat "")
+let part2 input = Util.lines input |> String.concat "" |> min_instructions
