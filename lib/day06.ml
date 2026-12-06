@@ -63,7 +63,68 @@
 
     ---
 
+    Part1: ~1.1ms
+
+    annoying mistake on my part: when i remove the borders, i also have to
+    remove them from the neighbors set.. otherwise the inner lights still count
+    them and keep 4 neighbors, and they never become a border
+
+    --- 
+
+    Part2: uhhh what
 *)
 
-let part1 input = 0
+module IntSet = Set.Make (Int)
+
+let parse_line line =
+  match String.split_on_char '-' line with
+  | [ light; rest ] ->
+      ( int_of_string light,
+        String.split_on_char ',' rest |> List.map int_of_string )
+  | _ -> failwith ("messed up: " ^ line)
+
+let build_graph input =
+  let graph = Hashtbl.create 1024 in
+
+  let connect a b =
+    let old = Option.value (Hashtbl.find_opt graph a) ~default:IntSet.empty in
+    Hashtbl.replace graph a (IntSet.add b old)
+  in
+
+  Util.lines input |> List.map parse_line
+  |> List.iter (fun (light, others) ->
+      List.iter
+        (fun other ->
+          connect light other;
+          connect other light)
+        others);
+  graph
+
+let remove_borders_corners graph =
+  let border =
+    Hashtbl.fold
+      (fun light neighbours acc ->
+        if IntSet.cardinal neighbours < 4 then light :: acc else acc)
+      graph []
+  in
+
+  List.iter
+    (fun light ->
+      IntSet.iter
+        (fun n ->
+          match Hashtbl.find_opt graph n with
+          | Some ns -> Hashtbl.replace graph n (IntSet.remove light ns)
+          | None -> ())
+        (Hashtbl.find graph light))
+    border;
+  List.iter (Hashtbl.remove graph) border
+
+let rec find_middle graph =
+  if Hashtbl.length graph = 1 then
+    Hashtbl.to_seq_keys graph |> List.of_seq |> List.hd
+  else (
+    remove_borders_corners graph;
+    (find_middle [@tailcall]) graph)
+
+let part1 input = build_graph input |> find_middle
 let part2 input = 0
