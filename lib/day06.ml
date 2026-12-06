@@ -72,6 +72,15 @@
     --- 
 
     Part2: uhhh what
+
+    part2 needs real coordinates now. not sure how to get the x y values from
+    the graph.
+    if i do breadth first search from any corner which is (0,0), i only get
+    distances from that one corner.. hmm. not sure how to proceed. i feel like
+    im close but something is missing
+
+    if i had the x y positions, then i could try out all rotations and flips
+    and see if id 1,2,3 fit, i think
 *)
 
 module IntSet = Set.Make (Int)
