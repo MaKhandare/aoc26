@@ -20,6 +20,50 @@
 
     PSDP and FTDTQ are not defined at all.. oh no
 
+    --- 
+
+    some other things i found:
+
+    WBJ is +166,-60 from PSDP
+    GNS is between FTDTQ and WBJ
+    GNS is between WJT and BCKCF
+
+    eh.. GNS is defined twice. what now lol
+
+    ---
+
+    X is between PSDP and TKQPJF ->
+
+    X = (PSDP + TKQPJF) / 2
+    TKQPJF = FTDTQ + (-166,60)
+    X = (PSDP + (FTDTQ + (-166,60))) / 2
+
+    GNS is between FTDTQ and WBJ ->
+    GNS = (FTDTQ + WBJ) / 2
+    WBJ = PSDP + (166, -60)
+    GNS = (FTDTQ + (PSDP + (166, -60))) / 2
+    GNS = (WJT + BCKCF) / 2
+
+    hm... so
+
+    X =     (PSDP + FTDTQ + (-166, 60)) / 2
+    GNS =   (PSDP + FTDTQ + (166, -60)) / 2
+
+    X - GNS = ((-166, 60) - (166, -60)) / 2     PSDP + FTDTQ cancel out
+            = (-332, 120) / 2
+            = (-166, 60)
+
+    X = GNS + (-166, 60)
+    X = (WJT + BCKCF) / 2 + (-166, 60)          second GNS definition
+
+    WJT is +76,-114 from RQKPFG
+    RQKPFG is ???
+    BCKCF is ???
+
+    aaaaaaaahhhhhhhhhhh f*** this lmao
+
+    its like the substitution method for linear equations right?
+    i get the idea i think, but no idea how to implement this.
 *)
 
 type location =
