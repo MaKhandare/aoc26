@@ -97,6 +97,6 @@ let min_instructions barcode =
   try_period 1
 
 let part1 input =
-  Util.lines input |> List.map min_instructions |> List.fold_left ( + ) 0
+  Util.lines input |> List.map min_instructions |> List.fold_left ( + ) 0 |> string_of_int
 
-let part2 input = Util.lines input |> String.concat "" |> min_instructions
+let part2 input = Util.lines input |> String.concat "" |> min_instructions |> string_of_int

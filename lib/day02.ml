@@ -23,7 +23,7 @@ let walk_to pos c =
   in
   go pos
 
-let part1 input = String.trim input |> String.fold_left walk_to 0
+let part1 input = String.trim input |> String.fold_left walk_to 0 |> string_of_int
 
 let part2 input =
   let counts = Array.make 6 0 in
@@ -44,4 +44,4 @@ let part2 input =
   in
 
   let rec go pos n = if n = 0 then pos else go (next pos 6) (n - 1) in
-  go 0 total
+  string_of_int (go 0 total)

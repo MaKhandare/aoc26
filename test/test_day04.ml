@@ -28,7 +28,7 @@ b?g??
 |}
 
 let () =
-  assert (Day04.part1 day04_example = 16);
-  assert (Day04.part2 day04_example_2 = 16);
+  assert (Day04.part1 day04_example = "16");
+  assert (Day04.part2 day04_example_2 = "16");
 
   print_endline "Day04 ok"

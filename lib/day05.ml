@@ -91,10 +91,11 @@ let part1 input =
   in
   IntSet.singleton 0 |> repeat 3 (step press buttons) |> fun s ->
   IntSet.fold ( + ) s 0
+  |> string_of_int
 
 let part2 input =
   let buttons =
     String.trim input |> String.split_on_char ' ' |> List.map parse
   in
   IntSet.singleton 0 |> until_not_growing (step press_capped buttons)
-  |> fun s -> IntSet.fold ( + ) s 0
+  |> fun s -> IntSet.fold ( + ) s 0 |> string_of_int

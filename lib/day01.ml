@@ -25,6 +25,7 @@ let solve cmp input =
       |> List.take 3)
     counts []
   |> List.fold_left (fun acc (n, _) -> acc * n) 1
+  |> string_of_int
 
 let part1 = solve (fun a b -> Int.compare b a)
 let part2 = solve (fun a b -> Int.compare a b)

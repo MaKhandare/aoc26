@@ -83,7 +83,7 @@ let part1 input =
           let d = c2 - c1 in
           is_tree grid (r + d) c1 && is_tree grid (r + d) c2)
       |> List.length)
-  |> Array.fold_left ( + ) 0
+  |> Array.fold_left ( + ) 0 |> string_of_int
 
 (*
 let part2 input =
@@ -130,4 +130,4 @@ let part2 input =
         in
         count (acc + found) rest
   in
-  count 0 (trees grid)
+  string_of_int (count 0 (trees grid))

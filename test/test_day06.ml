@@ -13,7 +13,7 @@ let day06_example = {|
 let () =
   assert (Day06.parse_line "7-8" = (7, [ 8 ]));
   assert (Day06.parse_line "5-7,6,2" = (5, [ 7; 6; 2 ]));
-  assert (Day06.part1 day06_example = 6);
-  assert (Day06.part2 "" = 0);
+  assert (Day06.part1 day06_example = "6");
+  assert (Day06.part2 "" = "");
 
   print_endline "Day06 ok"

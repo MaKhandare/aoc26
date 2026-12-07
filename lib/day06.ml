@@ -135,5 +135,5 @@ let rec find_middle graph =
     remove_borders_corners graph;
     (find_middle [@tailcall]) graph)
 
-let part1 input = build_graph input |> find_middle
-let part2 input = 0
+let part1 input = build_graph input |> find_middle |> string_of_int
+let part2 input = ""

@@ -19,7 +19,7 @@ let () =
   assert (Day05.press Bksp 2 = 0);
   assert (Day05.press Bksp 0 = 0);
 
-  assert (Day05.part1 day05_example = 4268);
-  assert (Day05.part2 day05_example = 35332647);
+  assert (Day05.part1 day05_example = "4268");
+  assert (Day05.part2 day05_example = "35332647");
 
   print_endline "Day05 ok"

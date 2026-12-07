@@ -21,6 +21,6 @@ let () =
   let input = read_file (Printf.sprintf "inputs/day%02d.txt" day) in
   let part1, part2 = solvers day in
   let r1, ms1 = timed part1 input in
-  Printf.printf "Part 1: %d (%.3f ms)\n" r1 ms1;
+  Printf.printf "Part 1: %s (%.3f ms)\n" r1 ms1;
   let r2, ms2 = timed part2 input in
-  Printf.printf "Part 2: %d (%.3f ms)\n" r2 ms2
+  Printf.printf "Part 2: %s (%.3f ms)\n" r2 ms2
