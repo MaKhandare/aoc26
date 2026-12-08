@@ -2,8 +2,15 @@
 
     part1 (~0.009ms):
       save params into ocaml record.
-      generate string until start + length is reached
-      take substring from start until length - 1
+      generate string until start + length - 1 is reached
+      take substring from start -1 to length
+
+    part2:
+      well. just adding 100_000_000_000_000 to the start and hoping for the
+      best did not work. a string 100 trillion letters long is a bit too much
+      lol
+
+      need to find each letter without building the complete string somehow
 
 *)
 
