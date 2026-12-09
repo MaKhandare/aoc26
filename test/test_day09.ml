@@ -66,6 +66,7 @@ let () =
   assert (Day09.part1 day09_example_2 = "50104");
   assert (Day09.part1 day09_example_3 = "1853455");
 
-  assert (Day09.part2 day09_example = "");
+  assert (Day09.part2 day09_example = "662985");
+  assert (Day09.part2 day09_example_3 = "2663193");
 
   print_endline "Day09 ok"
