@@ -12,6 +12,17 @@
 
     a lot of helper functions for this day. kinda like it, kinda not. each func
     is small and easy to test but i feel like i have to jump around a lot more
+
+    part2:
+
+    need to fill the remaining . with proper traces so its one single closed
+    loop
+    i think i can reuse the deduce func from part1 to get the forced traces.
+    and then? some sort of backtracking?
+    maybe try filling one '.' with a shape, run deduce and see what happens. if
+    there is a '.' left without candidates, the guess cant work.
+    if that guess doesnt break, take the next . and try the shapes. it that
+    doesnt work, go back one and try another shape 
 *)
 
 type dir = Up | Down | Left | Right
