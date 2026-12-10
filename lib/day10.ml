@@ -35,6 +35,12 @@
         why still slow:
         - manhattan distance ignores walls, so h is way too low in a maze and
           A* has to look at a lot of states i think
+
+    UPDATE 2 (~ :( ):
+
+        A* with euclidean distance. this takes much longer. was kinda expecting
+        this, but it is much worse than i imagined. it has been running for 5
+        minutes now and still is not done.
 *)
 
 let blocks s =
@@ -93,12 +99,16 @@ let all_sheltered grid robots =
 
 let manhattan (r1, c1) (r2, c2) = abs (r1 - r2) + abs (c1 - c2)
 
-let estimate shelters robots =
-  List.fold_left2 (fun m pos s -> max m (manhattan pos s)) 0 robots shelters
+let euclidean (r1, c1) (r2, c2) =
+  let dr = float_of_int (r1 - r2) and dc = float_of_int (c1 - c2) in
+  Float.to_int (Float.sqrt ((dr *. dr) +. (dc *. dc)))
 
-let broadcast_distance grid start =
+let estimate dist shelters robots =
+  List.fold_left2 (fun m pos s -> max m (dist pos s)) 0 robots shelters
+
+let broadcast_distance dist grid start =
   let shelters = List.map (fun pos -> fst (nearest_shelter grid pos)) start in
-  let h = estimate shelters in
+  let h = estimate dist shelters in
   let best = Hashtbl.create 1024 in
   let buckets = Hashtbl.create 64 in
 
@@ -130,9 +140,12 @@ let broadcast_distance grid start =
   push start 0;
   loop (h start)
 
-let part2 input =
+let solve dist input =
   blocks input
   |> List.map (fun block ->
       let grid = Array.of_list block in
-      broadcast_distance grid (robots grid))
+      broadcast_distance dist grid (robots grid))
   |> List.fold_left ( * ) 1 |> string_of_int
+
+let part2 input = solve manhattan input
+(* let part2 input = solve euclidean input *)
