@@ -69,13 +69,15 @@ let blocks s =
       | [] -> [ [ line ] ])
     (Util.lines s) [ [] ]
 
-let robots grid =
+let find_all grid ch =
   Array.to_list grid
   |> List.mapi (fun r row ->
       String.to_seqi row
-      |> Seq.filter_map (fun (c, t) -> if t = '@' then Some (r, c) else None)
+      |> Seq.filter_map (fun (c, t) -> if t = ch then Some (r, c) else None)
       |> List.of_seq)
   |> List.concat
+
+let robots grid = find_all grid '@'
 
 let nearest_shelter grid start =
   let seen = Hashtbl.create 1024 in
@@ -122,33 +124,19 @@ let euclidean (r1, c1) (r2, c2) =
 
 let maze_distance grid =
   let dist = Hashtbl.create 1024 in
-  let queue = Queue.create () in
-  Array.iteri
-    (fun r row ->
-      String.iteri
-        (fun c t ->
-          if t = 'S' then begin
-            Hashtbl.replace dist (r, c) 0;
-            Queue.push (r, c) queue
-          end)
-        row)
-    grid;
-  let rec loop () =
-    match Queue.take_opt queue with
-    | None -> ()
-    | Some ((r, c) as pos) ->
-        let d = Hashtbl.find dist pos in
-        List.iter
-          (fun next ->
-            let nr, nc = next in
-            if grid.(nr).[nc] <> '#' && not (Hashtbl.mem dist next) then begin
-              Hashtbl.replace dist next (d + 1);
-              Queue.push next queue
-            end)
-          [ (r - 1, c); (r + 1, c); (r, c - 1); (r, c + 1) ];
-        loop ()
+  let rec spread d frontier =
+    if frontier <> [] then begin
+      List.iter (fun pos -> Hashtbl.replace dist pos d) frontier;
+      frontier
+      |> List.concat_map (fun (r, c) ->
+          [ (r - 1, c); (r + 1, c); (r, c - 1); (r, c + 1) ])
+      |> List.filter (fun ((r, c) as pos) ->
+          grid.(r).[c] <> '#' && not (Hashtbl.mem dist pos))
+      |> List.sort_uniq compare
+      |> spread (d + 1)
+    end
   in
-  loop ();
+  spread 0 (find_all grid 'S');
   dist
 
 type heuristic = Manhattan | Euclidean | Maze
