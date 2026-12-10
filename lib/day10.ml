@@ -41,6 +41,23 @@
         A* with euclidean distance. this takes much longer. was kinda expecting
         this, but it is much worse than i imagined. it has been running for 5
         minutes now and still is not done.
+
+    UPDATE 3 (~550ms):
+
+        A* with the real maze distance as heuristic. from 82s to 550ms holy!
+
+        one bfs per region that starts at all S at once and goes outwards, so
+        every tile gets its walking distance to its own shelter. then h is just
+        a hashtbl lookup per robot
+
+        did not use nearest_shelter from part1 for h, that would run a whole
+        bfs for every robot in every state. computing it once and looking it up
+        is much cheaper and enough!
+
+        why so much faster:
+        - manhattan ignores the walls, the maze distance does not. for a robot
+          its exactly how many steps are needed
+
 *)
 
 let blocks s =
@@ -103,12 +120,54 @@ let euclidean (r1, c1) (r2, c2) =
   let dr = float_of_int (r1 - r2) and dc = float_of_int (c1 - c2) in
   Float.to_int (Float.sqrt ((dr *. dr) +. (dc *. dc)))
 
-let estimate dist shelters robots =
-  List.fold_left2 (fun m pos s -> max m (dist pos s)) 0 robots shelters
+let maze_distance grid =
+  let dist = Hashtbl.create 1024 in
+  let queue = Queue.create () in
+  Array.iteri
+    (fun r row ->
+      String.iteri
+        (fun c t ->
+          if t = 'S' then begin
+            Hashtbl.replace dist (r, c) 0;
+            Queue.push (r, c) queue
+          end)
+        row)
+    grid;
+  let rec loop () =
+    match Queue.take_opt queue with
+    | None -> ()
+    | Some ((r, c) as pos) ->
+        let d = Hashtbl.find dist pos in
+        List.iter
+          (fun next ->
+            let nr, nc = next in
+            if grid.(nr).[nc] <> '#' && not (Hashtbl.mem dist next) then begin
+              Hashtbl.replace dist next (d + 1);
+              Queue.push next queue
+            end)
+          [ (r - 1, c); (r + 1, c); (r, c - 1); (r, c + 1) ];
+        loop ()
+  in
+  loop ();
+  dist
 
-let broadcast_distance dist grid start =
+type heuristic = Manhattan | Euclidean | Maze
+
+let distance heuristic maze pos shelter =
+  match heuristic with
+  | Manhattan -> manhattan pos shelter
+  | Euclidean -> euclidean pos shelter
+  | Maze -> Hashtbl.find maze pos
+
+let estimate heuristic maze shelters robots =
+  List.fold_left2
+    (fun m pos s -> max m (distance heuristic maze pos s))
+    0 robots shelters
+
+let broadcast_distance heuristic grid start =
   let shelters = List.map (fun pos -> fst (nearest_shelter grid pos)) start in
-  let h = estimate dist shelters in
+  let maze = maze_distance grid in
+  let h = estimate heuristic maze shelters in
   let best = Hashtbl.create 1024 in
   let buckets = Hashtbl.create 64 in
 
@@ -140,12 +199,13 @@ let broadcast_distance dist grid start =
   push start 0;
   loop (h start)
 
-let solve dist input =
+let solve heuristic input =
   blocks input
   |> List.map (fun block ->
       let grid = Array.of_list block in
-      broadcast_distance dist grid (robots grid))
+      broadcast_distance heuristic grid (robots grid))
   |> List.fold_left ( * ) 1 |> string_of_int
 
-let part2 input = solve manhattan input
-(* let part2 input = solve euclidean input *)
+(* let part2 input = solve Manhattan input *)
+(* let part2 input = solve Euclidean input *)
+let part2 input = solve Maze input
