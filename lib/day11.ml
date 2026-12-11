@@ -1,6 +1,14 @@
 (*
     part1(~0.05ms):
         too easy. just parse lines. this means part2 will be a nightmare lol
+
+    part2:
+        well. brute forcing it does not work. was expecting that. worked in
+        test input but the real input has very big numbers which increases the
+        range by A LOT
+
+        can i somehow start from 2026 and go backwards?
+        no idea
 *)
 
 type op = Add of int | Sub of int
@@ -24,7 +32,6 @@ let apply_instruction acc (op, cond) =
   let should_run =
     match cond with Always -> true | Less v -> acc < v | Greater v -> acc > v
   in
-
   if not should_run then acc
   else match op with Add v -> acc + v | Sub v -> v - acc
 
