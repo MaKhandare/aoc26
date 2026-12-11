@@ -6,33 +6,31 @@
 type op = Add of int | Sub of int
 type cond = Always | Less of int | Greater of int
 
-let condition line = function
+let condition = function
   | [] -> Always
   | [ "if"; _; "<"; v ] -> Less (int_of_string v)
   | [ "if"; _; ">"; v ] -> Greater (int_of_string v)
-  | _ -> failwith ("messed up parsing condition " ^ line)
+  | _ -> failwith "parsing condition error"
 
-let value line =
+let parse_line line =
   match String.split_on_char ' ' line with
   | _ :: _ :: "acc" :: "+" :: v :: rest ->
-      (Add (int_of_string v), condition line rest)
+      (Add (int_of_string v), condition rest)
   | _ :: _ :: v :: "-" :: "acc" :: rest ->
-      (Sub (int_of_string v), condition line rest)
-  | _ -> failwith ("messed up parsing line " ^ line)
+      (Sub (int_of_string v), condition rest)
+  | _ -> failwith ("parsing line error: " ^ line)
+
+let apply_instruction acc (op, cond) =
+  let should_run =
+    match cond with Always -> true | Less v -> acc < v | Greater v -> acc > v
+  in
+
+  if not should_run then acc
+  else match op with Add v -> acc + v | Sub v -> v - acc
 
 let part1 input =
-  Util.lines input |> List.map value
-  |> List.fold_left
-       (fun acc (op, cond) ->
-         match cond with
-         | Less v ->
-             if acc < v then match op with Add v -> acc + v | Sub v -> v - acc
-             else acc
-         | Greater v ->
-             if acc > v then match op with Add v -> acc + v | Sub v -> v - acc
-             else acc
-         | Always -> ( match op with Add v -> acc + v | Sub v -> v - acc))
-       2026
+  Util.lines input |> List.map parse_line
+  |> List.fold_left apply_instruction 2026
   |> string_of_int
 
 let part2 input = ""

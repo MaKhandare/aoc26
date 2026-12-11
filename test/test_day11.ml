@@ -17,12 +17,13 @@ acc = acc + -359
 |}
 
 let () =
-  assert (Day11.value "acc = acc + 513" = (Add 513, Always));
-  assert (Day11.value "acc = 1538 - acc" = (Sub 1538, Always));
-  assert (Day11.value "acc = acc + 48 if acc < 460" = (Add 48, Less 460));
-  assert (Day11.value "acc = 2109 - acc if acc > 1055" = (Sub 2109, Greater 1055));
+  assert (Day11.parse_line "acc = acc + 513" = (Add 513, Always));
+  assert (Day11.parse_line "acc = 1538 - acc" = (Sub 1538, Always));
+  assert (Day11.parse_line "acc = acc + 48 if acc < 460" = (Add 48, Less 460));
+  assert (
+    Day11.parse_line "acc = 2109 - acc if acc > 1055" = (Sub 2109, Greater 1055));
 
   assert (Day11.part1 day11_example = "3545");
-  assert (Day11.part2 "" = "");
+  assert (Day11.part2 day11_example = "");
 
   print_endline "Day11 ok"
